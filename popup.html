@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CZU Test Registration</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>CZU Test Helper</h1>
+
+    <!-- Initial state: Scan button -->
+    <div id="scan-section" class="section">
+      <p class="info">Navigate to your test registration page on moodle.czu.cz and click scan.</p>
+      <button id="scan-btn" class="btn btn-primary">Scan Tests</button>
+      <p id="scan-error" class="error hidden"></p>
+    </div>
+
+    <!-- Test selection -->
+    <div id="test-section" class="section hidden">
+      <label for="test-select">Select Test:</label>
+      <select id="test-select">
+        <option value="">-- Select a test --</option>
+      </select>
+      <button id="load-calendar-btn" class="btn btn-secondary">Load Calendar</button>
+    </div>
+
+    <!-- Date picker -->
+    <div id="date-section" class="section hidden">
+      <h3>Select Dates:</h3>
+      <div id="date-picker"></div>
+      <p class="hint">Check the dates you want to register for.</p>
+      <p class="hint legend"><span class="dot-indicator"></span> = currently available</p>
+    </div>
+
+    <!-- Start monitoring -->
+    <div id="start-section" class="section hidden">
+      <p id="selected-summary"></p>
+      <button id="start-btn" class="btn btn-success">Start Monitoring</button>
+    </div>
+
+    <!-- Monitoring status -->
+    <div id="status-section" class="section hidden">
+      <div class="status-indicator">
+        <span class="pulse"></span>
+        <span>Monitoring...</span>
+      </div>
+      <p id="status-info"></p>
+      <button id="stop-btn" class="btn btn-danger">Stop</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
